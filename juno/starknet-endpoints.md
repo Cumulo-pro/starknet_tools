@@ -1,5 +1,7 @@
 # Starknet Public Endpoints by Cumulo
 
+> **Current.** Public mainnet endpoints.
+
 This page provides access to Cumulo's public Starknet endpoints, along with clear instructions to test their availability and functionality.
 
 ---

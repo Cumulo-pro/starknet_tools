@@ -1,5 +1,6 @@
+# 📊 Juno Validator Monitoring: Prometheus Metrics
 
-# 📊 Juno Validator Monitoring — Prometheus Metrics
+> **Reference.** Metrics of the attestation validator. Names can change between releases. Start at the [monitoring index](README.md).
 
 ## 📘 Introduction
 
@@ -22,19 +23,18 @@ By integrating these metrics into your observability stack, you can maintain hig
 
 ## 📑 Table of Contents
 
-1. [🔧 Prerequisites](#-prerequisites)
-2. [📌 Core Node Metrics](#-core-node-metrics)
+1. [📌 Core Node Metrics](#-core-node-metrics)
    - [🔄 Sync Status](#-sync-status)
    - [🧠 Node Info](#-node-info)
-3. [🔐 Validator Attestation Metrics](#-validator-attestation-metrics)
+2. [🔐 Validator Attestation Metrics](#-validator-attestation-metrics)
    - [🧭 Epoch Tracking](#-epoch-tracking)
    - [⛓ Block Observation](#-block-observation)
    - [✅ Attestation Activity](#-attestation-activity)
-4. [📈 Example Grafana Panels](#-example-grafana-panels)
+3. [📈 Example Grafana Panels](#-example-grafana-panels)
    - [🟢 Last Attestation Time](#-last-attestation-time)
    - [📊 Epoch Progress](#-epoch-progress)
-5. [⚠️ Recommended Alerts](#️-recommended-alerts)
-6. [👤 Maintainer](#-maintainer)
+4. [⚠️ Recommended Alerts](#️-recommended-alerts)
+5. [👤 Maintainer](#-maintainer)
 
 
 ---
@@ -146,6 +146,6 @@ time() - validator_attestation_last_attestation_timestamp_seconds
 
 ## 👤 Maintainer
 
-**Cumulo Pro — Node Infrastructure & Monitoring**  
+**Cumulo Pro: Node Infrastructure & Monitoring**  
 GitHub: [@cumulo-pro](https://github.com/cumulo-pro)  
 Contact: infra@cumulo.pro

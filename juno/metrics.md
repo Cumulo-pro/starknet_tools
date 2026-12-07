@@ -1,5 +1,7 @@
 # 📊 Juno Node Metrics Documentation
 
+> **Reference.** Metrics exported by Juno on `/metrics`. Names can change between Juno releases. Start at the [monitoring index](README.md).
+
 ## 📘 Introduction
 
 This document provides a comprehensive reference for the **Prometheus metrics exported by Juno nodes**, which are part of the Starknet full node implementation written in Go.
@@ -43,7 +45,7 @@ For ease of navigation, please refer to the **[📑 Table of Contents](#-table-o
 ---
 ## 🔹 `sync_best_known_block_number`
 
-- **Description**: Represents the highest block number known to the node — essentially the latest height the network has reached according to this node.
+- **Description**: Represents the highest block number known to the node, essentially the latest height the network has reached according to this node.
 - **Type**: `gauge`
 - **Example**: `1.344464e+06` (1,344,464)
 - **Grafana Panel**: `Stat`
@@ -88,7 +90,7 @@ For ease of navigation, please refer to the **[📑 Table of Contents](#-table-o
 
 This is a `histogram` metric that tracks the **timing (in seconds)** of different synchronization operations on a Juno node.
 
-It breaks down the observed durations into **buckets**, with each operation labeled by `op` — such as `fetch`, `store`, and `verify`.
+It breaks down the observed durations into **buckets**, with each operation labeled by `op`, such as `fetch`, `store`, and `verify`.
 
 ---
 
@@ -237,7 +239,7 @@ It’s useful for identifying which specific RPC methods are being called most o
 
 ## 🔹 `process_resident_memory_bytes`
 
-This `gauge` metric reports the **resident set size (RSS)** of the process in bytes — the portion of memory occupied in RAM.
+This `gauge` metric reports the **resident set size (RSS)** of the process in bytes, the portion of memory occupied in RAM.
 
 ---
 
@@ -278,7 +280,7 @@ This `gauge` metric shows the **maximum amount of virtual memory** available to 
 ### 🧠 Metric Details
 
 - **Type**: `gauge`
-- **Example**: `1.8446744073709552e+19` (Huge value — ~18.4 exabytes)
+- **Example**: `1.8446744073709552e+19` (Huge value, ~18.4 exabytes)
 - **Use Case**: Useful for understanding memory limits imposed by the OS or container environment.
 - **Grafana Panel**: `Stat`
 - **Unit**: `bytes`

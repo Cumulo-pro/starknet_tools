@@ -1,5 +1,7 @@
 # STARKNET FULL NODE WITH JUNO
 
+> **Historical: Sepolia testnet guide written with Juno v0.15.16.** For a current mainnet node, follow the [Juno guide on the web](https://cumulo.pro/services/starknet/install).
+
 Complete guide to deploy, sync, and operate a **Starknet full node using Juno**, including systemd setup, snapshots, and staking process.
 
 ---
@@ -75,8 +77,8 @@ juno -v
 ## 3) 📁 Create data directory
 
 ```bash
-mkdir -p /home/cumvelia3-27/junodata_testnet
-chown cumvelia3-27:cumvelia3-27 /home/cumvelia3-27/junodata_testnet
+mkdir -p /home/user/junodata_testnet
+chown user:user /home/user/junodata_testnet
 ```
 
 ---
@@ -99,13 +101,13 @@ ExecStart=/usr/local/bin/juno \
   --http-port 6063 \
   --http-host 0.0.0.0 \
   --db-path /home/user/junodata_testnet \
-  --eth-node "wss://eth-sepolia.g.alchemy.com/v2/oR8C4R92EtGRr7W4cuxVtg1-JXucfbLL" \
+  --eth-node "wss://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_KEY" \
   --metrics \
   --metrics-port 9093 \
   --metrics-host=0.0.0.0 \
   --ws \
   --ws-port 6064 \
-  --ws-host 127.0.0.1 \
+  --ws-host 127.0.0.1
 
 Restart=on-failure
 RestartSec=10
@@ -114,6 +116,10 @@ LimitNOFILE=50000
 [Install]
 WantedBy=multi-user.target
 ```
+
+---
+
+> Replace `user` and `YOUR_ALCHEMY_KEY` with your own values. This example listens on all interfaces: restrict the HTTP and metrics ports with a firewall.
 
 ---
 
@@ -128,7 +134,7 @@ sudo journalctl -fu juno-testnet
 
 ---
 
-# 📦 SNAPSHOT — Juno Sepolia
+# 📦 SNAPSHOT: Juno Sepolia
 
 ## 1) ⛔ Stop the service
 
@@ -139,7 +145,7 @@ sudo systemctl stop juno-testnet
 ## 2) 🧹 Clean data directory
 
 ```bash
-rm -rf /home/cumvelia3/junodata_testnet/*
+rm -rf /home/user/junodata_testnet/*
 ```
 
 ## 3) 📥 Download and extract snapshot (using screen)
@@ -152,7 +158,7 @@ Inside the session:
 
 ```bash
 wget -O juno_sepolia.tar https://juno-snapshots.nethermind.io/files/sepolia/latest
-tar -xvf juno_sepolia.tar -C /home/cumvelia3-27/junodata_testnet
+tar -xvf juno_sepolia.tar -C /home/user/junodata_testnet
 ```
 
 Exit screen:
@@ -186,7 +192,7 @@ screen -r juno_snapshot
 
 ## Staking Configuration Parameters
 
-- **Amount (20 STRK)**  
+- **Amount (200 STRK)**  
   `200000000000000000000`
 
 - **reward_address**  

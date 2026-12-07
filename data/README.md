@@ -1,5 +1,7 @@
 # 🧪 Starknet Validator Resources
 
+> **Current.**
+
 A curated index of validator and infrastructure resources for the Starknet ecosystem, focused on Juno full nodes and attestation validators aligned with the SNIP-28 staking protocol.
 
 ## 🌐 Overview
@@ -34,15 +36,15 @@ To add or update validator entries:
 {
       "name": "Cumulo",
       "x": "Cumulo_pro",
-      "webservices": "https://cumulo.pro/services/celestia_mocha",
+      "webservices": "https://cumulo.pro/services/starknet",
       "validatorlogo": "cumulo.jpg",
       "rpc": "https://rpc.starknet.cumulo.com.es",
       "websocket": "wss://ws.starknet.cumulo.com.es",
       "tools_url": {
-       "Juno Node Monitoring": "https://github.com/Cumulo-pro/starknet_tools/blob/main/juno/README.mdd"
+       "Juno Node Monitoring": "https://github.com/Cumulo-pro/starknet_tools/blob/main/juno/README.md"
        },
       "content": {
-        "Guide to Set Up a Starknet Full Node with Juno": "https://cumulo.pro/services//starknet/install",
+        "Guide to Set Up a Starknet Full Node with Juno": "https://cumulo.pro/services/starknet/install",
         "Guide to Set Up Starknet Validator Attestation ": "https://cumulo.pro/services/starknet/install_attest"
       }
     }

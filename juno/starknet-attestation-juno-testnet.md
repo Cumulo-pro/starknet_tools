@@ -1,4 +1,6 @@
-# STARKNET ATTESTATION WITH JUNO — TESTNET (SEPOLIA)
+# STARKNET ATTESTATION WITH JUNO: TESTNET (SEPOLIA)
+
+> **Historical: Sepolia testnet guide written with starknet-staking-v2 v0.2.8.** Check the [latest release](https://github.com/NethermindEth/starknet-staking-v2/releases) and the [attestation guide on the web](https://cumulo.pro/services/starknet/install_attest).
 
 Complete guide to run the **Starknet Attestation Validator (staking v2)** using **Juno** on **Sepolia Testnet**, based on the official Nethermind implementation.
 
@@ -47,7 +49,7 @@ Verify version:
 Save the configuration file at:
 
 ```
-/home/cumvelia3-27/starknet-staking-v2/config.json
+/home/user/starknet-staking-v2/config.json
 ```
 
 ```json
@@ -66,20 +68,20 @@ Save the configuration file at:
 ### Secure the configuration file
 
 ```bash
-sudo chown cumvelia3-27:cumvelia3-27 /home/cumvelia3-27/starknet-staking-v2/config.json
-chmod 600 /home/cumvelia3-27/starknet-staking-v2/config.json
+sudo chown user:user /home/user/starknet-staking-v2/config.json
+chmod 600 /home/user/starknet-staking-v2/config.json
 ```
 
 ### Optional: Protect the file from deletion (immutable)
 
 ```bash
-sudo chattr +i /home/cumvelia3-27/starknet-staking-v2/config.json
+sudo chattr +i /home/user/starknet-staking-v2/config.json
 ```
 
 To remove immutability:
 
 ```bash
-sudo chattr -i /home/cumvelia3-27/starknet-staking-v2/config.json
+sudo chattr -i /home/user/starknet-staking-v2/config.json
 ```
 
 ---
@@ -98,7 +100,7 @@ Description=Starknet Attestation Validator
 After=network-online.target
 
 [Service]
-User=cumvelia3
+User=user
 WorkingDirectory=/home/user/starknet-staking-v2
 ExecStart=/home/user/starknet-staking-v2/build/validator \
   --metrics --metrics-host "0.0.0.0" --metrics-port "9096" \
@@ -157,10 +159,10 @@ Example request:
 # 📊 Metrics & Health
 
 - **Metrics:**  
-  http://148.72.141.64:9096/metrics
+  http://localhost:9096/metrics
 
 - **Health:**  
-  http://148.72.141.64:9096/health
+  http://localhost:9096/health
 
 ---
 
@@ -190,4 +192,4 @@ Historical reference dashboards:
 
 ---
 
-🟢 **Cumulo — Starknet Infrastructure & Validation**
+🟢 **Cumulo: Starknet Infrastructure & Validation**
