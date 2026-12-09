@@ -83,9 +83,9 @@ On 7 December 2026 we repeated the figures against a [public RPC node](https://s
 | Compared | Result |
 |---|---|
 | Pool events up to block 19,123,002 | 168,423, identical to our index |
-| Net amount and `balance_of` per token, same block | 93 of 93 identical |
+| Net amount and `balance_of` per token, same block | 93 of 93 identical to the values we publish (for the two tokens above, the two values differ from each other) |
 | Daily activity, 21 April to 6 December 2026 | 224 days with activity, no differences |
-| Pool fee and its five changes | Same values and blocks |
+| Pool fee and its five settings | Same values and blocks |
 | Contract classes | Upgrades at blocks 11,632,886 and 15,337,340 |
 
 ### Check a balance yourself
