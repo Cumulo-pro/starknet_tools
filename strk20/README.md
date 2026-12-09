@@ -1,133 +1,148 @@
-# STRK20 Privacy Pool Dashboard
+<div align="center">
 
-> **Current.**
+<img src="assets/banner.png" alt="Starknet tools by Cumulo: dashboards, monitoring and guides" width="100%">
 
-Public metrics for the [STRK20 privacy pool](https://strk20.starknet.io/docs/contract-addresses) on Starknet mainnet: deposits, withdrawals, assets, pool fee and the addresses that interact with it. Built by Cumulo from the pool's own events, read from our Starknet node.
+![Network](https://img.shields.io/badge/network-Starknet%20mainnet-FFA500?labelColor=321A0C)
+![Node](https://img.shields.io/badge/node-Juno-606C37?labelColor=321A0C)
+![STRK20 data](https://img.shields.io/badge/STRK20%20data-every%205%20min-606C37?labelColor=321A0C)
+![Endpoints](https://img.shields.io/badge/RPC%20and%20WebSocket-public-A86A24?labelColor=321A0C)
 
-**[Open the dashboard](https://cumulo.pro/services/starknet/strk20)**  ·  **[Data file (JSON)](https://attestation.starknet.cumulo.com.es/strk20_summary.json)**
+**[Starknet services](https://cumulo.pro/services/starknet)** &nbsp;·&nbsp; **[STRK20 dashboard](https://cumulo.pro/services/starknet/strk20)** &nbsp;·&nbsp; **[Public endpoints](#-public-endpoints)** &nbsp;·&nbsp; **[Revision history](#-revision-history)**
 
+</div>
+
+Cumulo runs Starknet infrastructure and publishes here what we build around it: a dashboard for the STRK20 privacy pool, monitoring for Juno nodes and attestation validators, public endpoints and the validator resources shown on our Starknet page.
+
+---
+
+## 🕓 Revision history
+
+What changes in this repository, newest first.
+
+| Date | In short |
+|---|---|
+| **December 2026** (current) | STRK20 privacy pool dashboard |
+| **January 2026** | Juno full node and attestation guides on Sepolia |
+| **July 2025** | Juno monitoring, public endpoints and validator resources |
+| **April to June 2025** | First Juno metrics references |
+
+<details open>
+<summary><b>December 2026</b></summary>
+
+**➕ Added**
+- [STRK20 privacy pool dashboard](strk20/README.md): metrics, method, daily balance check and public data file.
+- Repository front page with banner and documentation index.
+
+**🔼 Improved**
+- Every document states whether it is current, reference or historical.
+
+</details>
+
+<details>
+<summary><b>January 2026</b></summary>
+
+**➕ Added**
+- Guide to run a Juno full node on Sepolia.
+- Guide to run the attestation validator on Sepolia.
+
+</details>
+
+<details>
+<summary><b>April to July 2025</b></summary>
+
+**➕ Added**
+- Juno node metrics and attestation metrics references.
+- Grafana dashboard for Juno nodes.
+- Public RPC and WebSocket endpoints.
+- Validator resources list used by the Starknet services page.
+
+</details>
+
+---
+
+## 📊 STRK20 privacy pool
+
+Deposits, withdrawals, assets, pool fee and who interacts with the [STRK20](https://strk20.starknet.io/docs/contract-addresses) privacy pool, built from the pool's own events. Once a day the amounts are compared with the real token balances of the contract, and the result is published with the data.
+
+<a href="https://cumulo.pro/services/starknet/strk20">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/strk20-dark.png">
-  <img src="assets/strk20-light.png" alt="STRK20 Privacy Pool dashboard by Cumulo" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="strk20/assets/strk20-dark.png">
+  <img src="strk20/assets/strk20-light.png" alt="STRK20 Privacy Pool dashboard by Cumulo" width="100%">
 </picture>
+</a>
 
 <sub>Screenshot taken on 7 December 2026. Live figures are on the dashboard.</sub>
 
+**[Open the dashboard](https://cumulo.pro/services/starknet/strk20)** &nbsp;·&nbsp; **[Method and limits](strk20/README.md)** &nbsp;·&nbsp; **[Data file (JSON)](https://attestation.starknet.cumulo.com.es/strk20_summary.json)**
+
 ---
 
-## 📊 What it shows
+## 📡 Juno monitoring
 
-| Metric | Meaning |
+For operators of Juno nodes and attestation validators:
+
+| Resource | What it gives you |
 |---|---|
-| Deposits | `Deposit` and `OpenNoteDeposited` events of the pool contract |
-| Withdrawals to users | `Withdrawal` events, without the fee payments to paymasters |
-| Fee payments | `Withdrawal` events whose recipient is an inferred paymaster |
-| Depositor addresses | Distinct addresses that appear as depositor |
-| Net amount | Deposits minus withdrawals for each token, in token units |
-| Pool fee per tx | Latest `FeeAmountSet` value, with its full history |
-| Who interacts | Addresses grouped by what is known about them |
+| [Grafana dashboard](juno/JUNO%20Node%20by%20Cumulo-1752653324274.json) | Sync, attestation, RPC load, CPU and memory |
+| [Node metrics](juno/metrics.md) | What each Juno metric means |
+| [Attestation metrics](juno/attestation_metrics.md) | Attestation activity and suggested alert rules |
 
-Daily figures use UTC days. Assets and daily activity can be downloaded as CSV or JSON from the dashboard.
-
-No dollar values are shown, because there is no on-chain price source for these tokens.
+Setup guides: [full node with Juno](https://cumulo.pro/services/starknet/install) and [validator attestation](https://cumulo.pro/services/starknet/install_attest).
 
 ---
 
-## 🛠️ How the numbers are built
+## 🔌 Public endpoints
 
-**Contract.** Pool `0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a`, indexed from its deployment block 8,978,970.
+Starknet mainnet, no API key.
 
-**Source.** The indexer reads the pool events from Cumulo's Starknet mainnet node about every five minutes and stays 10 blocks behind the chain head.
-
-**Decoding.** Events are decoded with the contract's own ABI. When the contract is upgraded, the ABI is reloaded. The data file states the class in use and whether we have reviewed it.
-
-**A deposit is a pool event.** Tokens sent to the contract with a plain token transfer are not deposits, even if a block explorer labels them that way. The token contract emits `Transfer`; only the pool emits `Deposit` and `OpenNoteDeposited`.
-
-**Paymasters are inferred.** Users repay the pool fee to a paymaster with a withdrawal ([Starknet docs](https://docs.starknet.io/build/starknet-privacy/paymasters)). An address is treated as a paymaster when at least 25 of the STRK withdrawals it receives equal exactly the fee in force at that block. Every withdrawal to it, in any token, then counts as a fee payment.
-
-**Who interacts.** Each address is placed in one group, in this order:
-
-1. Official infrastructure, from the [official contract list](https://strk20.starknet.io/docs/contract-addresses).
-2. Inferred fee paymasters.
-3. Hackathon projects, from the contracts each project declares for itself in the [STRK20 hackathon registry](https://github.com/starkience/strk20-hackathon). The registry is read once a day. A declaration that is no longer public is no longer shown, and it cannot claim an address from the two groups above.
-4. Accounts that registered a viewing key.
-5. Integration contracts, undeployed addresses and other accounts.
-
----
-
-## ✅ Balance check
-
-Once a day, the net amount of every token is compared with `balance_of(pool)` on the token contract at the same block. The dashboard shows the result above the assets table, and the data file lists each token with its status.
-
-| Status | Meaning |
+| Type | URL |
 |---|---|
-| `match` | The contract holds exactly what the pool events account for |
-| `holds_more` | The contract holds more, for example after a plain token transfer to it |
-| `holds_less` | The contract holds less. The dashboard shows a warning |
-| `unreadable` | The token balance could not be read |
-
-On 7 December 2026, 91 of 93 tokens matched exactly. The other two hold more, because of these plain transfers, none of which emits a pool event:
-
-| Token | Extra amount | Block | Transaction |
-|---|---|---|---|
-| STRK | 1 | 14,524,820 | [`0xb6d83f1d…b62ec9`](https://starkscan.co/tx/0xb6d83f1d7eeb2d3f554960eb168600423ec80d59c21b37b2de3a6353b62ec9) |
-| STRK | 0.1 | 14,526,725 | [`0x25d6e3e2…e3ee58`](https://starkscan.co/tx/0x25d6e3e251b8a306044c32bf5bfee4cf638bd259af0b9ff6ec6e93446e3ee58) |
-| SLAY | 9,611.8527 | 9,086,015 | [`0x7eed2e10…745b2e`](https://starkscan.co/tx/0x7eed2e1088ac5eb49969efc9b31bc89d4c1337f3b7b8a4198657f6690745b2e) |
-
----
-
-## 🧪 Cross-check with a node that is not ours
-
-On 7 December 2026 we repeated the figures against a [public RPC node](https://starknet-rpc.publicnode.com). We ran this check ourselves: the data source is independent, the review is not.
-
-| Compared | Result |
-|---|---|
-| Pool events up to block 19,123,002 | 168,423, identical to our index |
-| Net amount and `balance_of` per token, same block | 93 of 93 identical |
-| Daily activity, 21 April to 6 December 2026 | 224 full days, no differences |
-| Pool fee and its five changes | Same values and blocks |
-| Contract classes | Upgrades at blocks 11,632,886 and 15,337,340 |
-
-### Check a balance yourself
-
-Take `block` and a token's `onchain` value from `balance_check` in the data file, then ask any Starknet RPC for the same balance. This example reads STRK at block 19,140,544:
+| JSON-RPC | `https://rpc.starknet.cumulo.com.es` |
+| WebSocket | `wss://ws.starknet.cumulo.com.es` |
 
 ```bash
-curl -s https://starknet-rpc.publicnode.com -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"starknet_call","params":[{"contract_address":"0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d","entry_point_selector":"0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33","calldata":["0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a"]},{"block_number":19140544}]}'
+curl -s https://rpc.starknet.cumulo.com.es -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"starknet_blockHashAndNumber","params":[]}'
 ```
 
-The result is `0xb1eed808975d9bb7f226b`, in base units with 18 decimals (about 13,444,236 STRK). The public node must keep state for the requested block.
+How to test both: [endpoints page](juno/starknet-endpoints.md).
 
 ---
 
-## 📦 Data file
+## ➕ Add your validator resources
 
-[`strk20_summary.json`](https://attestation.starknet.cumulo.com.es/strk20_summary.json) feeds the dashboard. Amounts are strings in base units: divide by `10^decimals`.
+The [Starknet services page](https://cumulo.pro/services/starknet) lists tools and guides from validators of the ecosystem, read from [`data/validators.json`](data/validators.json). Open a pull request to add or update your entry: [how to do it](data/README.md).
 
-| Field | Content |
+---
+
+## 📚 Documentation
+
+| Status | Document |
 |---|---|
-| `schema_version` | Currently `2` |
-| `generated_at`, `chain_head`, `indexed_to_block` | Freshness of the data |
-| `totals` | Counters, including pool transactions with and without a fee payment. `withdrawals_fee_reimbursement` counts the fee payments |
-| `daily_activity` | Per day: `dep`, `open`, `wd_user`, `wd_fee`, `new_depositors` |
-| `tokens` | Per token: deposited, withdrawn, `net` and event counts |
-| `balance_check` | Block, time and per token `accounted`, `onchain`, `difference`, `status` |
-| `decoding` | Pool class hash, reviewed class and events that could not be decoded |
-| `registry` | Last full read of the hackathon registry and its number of entries |
-| `fee_history` | Fee amount and fee collector changes |
-| `interaction_buckets`, `official_infra`, `projects` | Who interacts with the pool |
+| Current | [STRK20 privacy pool dashboard](strk20/README.md) |
+| Current | [Juno monitoring](juno/README.md) |
+| Current | [Public endpoints](juno/starknet-endpoints.md) |
+| Current | [Validator resources](data/README.md) |
+| Reference | [Juno node metrics](juno/metrics.md) |
+| Reference | [Attestation metrics](juno/attestation_metrics.md) |
+| Historical | [Juno full node on Sepolia](juno/starknet-juno.md) |
+| Historical | [Attestation with Juno on Sepolia](juno/starknet-attestation-juno-testnet.md) |
 
 ---
 
-## ⚠️ What these numbers cannot tell you
+## 🗂️ Repository layout
 
-- Transfers between users inside the pool, balances per user and the sender of each withdrawal are encrypted on-chain.
-- An address is not a person. Shadow accounts and anonymizers group many users under one address.
-- Paymasters are identified by behaviour. Their operator is not published.
-- Not every pool transaction includes a fee payment to those addresses. The reason has not been established.
-- Project names are self-declared and not verified by us. Most addresses stay unidentified, which is expected in a privacy pool.
+```text
+assets/    banner and social preview
+strk20/    STRK20 dashboard documentation and screenshots
+juno/      monitoring references, Grafana dashboard and guides
+data/      validator resources used by the Starknet services page
+```
 
 ---
+
+## 💬 Feedback
+
+Feedback from validators, developers and other operators is welcome. Please open an issue in this repository.
 
 <div align="center">
 
