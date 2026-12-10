@@ -88,6 +88,8 @@ On 7 December 2026 we repeated the figures against a [public RPC node](https://s
 | Pool fee and its five settings | Same values and blocks |
 | Contract classes | Upgrades at blocks 11,632,886 and 15,337,340 |
 
+Balances were read at block 19,123,002. The copy of our index used to compare events reached block 19,122,142, and neither node has a pool event from block 19,122,143 to 19,123,002, so the 168,423 events are all there are up to the block of the balances.
+
 ### Check a balance yourself
 
 Take `block` and a token's `onchain` value from `balance_check` in the data file, then ask any Starknet RPC for the same balance. This example reads STRK at block 19,140,544:
