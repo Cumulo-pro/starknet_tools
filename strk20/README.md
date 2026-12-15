@@ -112,7 +112,7 @@ The result is `0xb1eed808975d9bb7f226b`, in base units with 18 decimals (about 1
 | `generated_at`, `chain_head`, `indexed_to_block` | Freshness of the data |
 | `totals` | Counters, including pool transactions with and without a fee payment. `withdrawals_fee_reimbursement` counts the fee payments |
 | `daily_activity` | Per day: `dep`, `open`, `wd_user`, `wd_fee`, `new_depositors` |
-| `tokens` | Per token: deposited, withdrawn, `net` and event counts |
+| `tokens` | Per token: `net` and event counts. The totals `deposited`, `open_note_deposited` and `withdrawn` are `null`, with `totals_withheld` set to `true`, for tokens with fewer than 5 deposits or fewer than 5 withdrawals to users, because with so few events they would be the exact amounts of single events |
 | `balance_check` | Block, time and per token `accounted`, `onchain`, `difference`, `status` |
 | `decoding` | Pool class hash, reviewed class and events that could not be decoded |
 | `registry` | Last full read of the hackathon registry and its number of entries |
