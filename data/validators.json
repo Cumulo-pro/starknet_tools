@@ -88,11 +88,73 @@
       "Norvos Validator Console": "https://staking.norvos.xyz/"
     }
   },
+  {
+    "name": "Starknet (official docs)",
+    "webservices": "https://docs.starknet.io",
+    "x": "Starknet",
+    "validatorlogo": "starknet.png",
+    "rpc": "https://mainnet.nodes.starknet.org/rpc/v0_10"
+  },
+  {
+    "name": "Software Mansion (Pathfinder)",
+    "webservices": "https://pathfinder.swmansion.com",
+    "x": "swmansion",
+    "validatorlogo": "swmansion.png",
+    "rpc": "https://rpc.pathfinder.swmansion.com/mainnet/rpc/v0_10",
+    "websocket": "wss://rpc.pathfinder.swmansion.com/mainnet/rpc/v0_10"
+  },
+  {
+    "name": "ITRocket",
+    "webservices": "https://itrocket.net/services/mainnet/starknet",
+    "x": "itrocket_team",
+    "validatorlogo": "itrocket.png",
+    "rpc": "https://starknet-mainnet-rpc.itrocket.net/rpc/v0_10",
+    "websocket": "wss://starknet-mainnet-rpc.itrocket.net/rpc/v0_10"
+  },
+  {
+    "name": "Allnodes (PublicNode)",
+    "webservices": "https://starknet-rpc.publicnode.com",
+    "x": "Allnodes",
+    "validatorlogo": "allnodes.jpg",
+    "rpc": "https://starknet-rpc.publicnode.com",
+    "websocket": "wss://starknet-rpc.publicnode.com"
+  },
+  {
+    "name": "Cartridge",
+    "webservices": "https://cartridge.gg",
+    "x": "",
+    "validatorlogo": "cartridge.png",
+    "rpc": "https://api.cartridge.gg/x/starknet/mainnet/rpc/v0_9"
+  },
+  {
+    "name": "ZAN",
+    "webservices": "https://zan.top",
+    "x": "zan_team",
+    "validatorlogo": "zan.png",
+    "rpc": "https://api.zan.top/public/starknet-mainnet/rpc/v0_10"
+  },
+  {
+    "name": "Starkscan",
+    "webservices": "https://starkscan.co/docs/rpc",
+    "x": "StarkscanCo",
+    "validatorlogo": "starkscan.png",
+    "rpc": "https://starkscan.co/rpc/v0_10/SN_MAIN",
+    "explorer": "https://starkscan.co"
+  },
+  {
+    "name": "OnFinality",
+    "webservices": "https://onfinality.io/en/networks/starknet",
+    "x": "OnFinality",
+    "validatorlogo": "onfinality.png",
+    "rpc": "https://starknet.api.onfinality.io/public"
+  },
    {
       "name": "Cumulo",
       "x": "Cumulo_pro",
       "webservices": "https://cumulo.pro/services/starknet",
       "validatorlogo": "cumulo.jpg",
+      "rpc": "https://rpc.starknet.cumulo.com.es",
+      "websocket": "wss://ws.starknet.cumulo.com.es",
       "tools_url": {
        "Juno Node Monitoring": "https://github.com/Cumulo-pro/starknet_tools/blob/main/juno/README.md"
        },
