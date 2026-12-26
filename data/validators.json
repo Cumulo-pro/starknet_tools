@@ -120,13 +120,6 @@
     "websocket": "wss://starknet-rpc.publicnode.com"
   },
   {
-    "name": "Cartridge",
-    "webservices": "https://cartridge.gg",
-    "x": "",
-    "validatorlogo": "cartridge.png",
-    "rpc": "https://api.cartridge.gg/x/starknet/mainnet/rpc/v0_9"
-  },
-  {
     "name": "ZAN",
     "webservices": "https://zan.top",
     "x": "zan_team",
@@ -140,13 +133,6 @@
     "validatorlogo": "starkscan.png",
     "rpc": "https://starkscan.co/rpc/v0_10/SN_MAIN",
     "explorer": "https://starkscan.co"
-  },
-  {
-    "name": "OnFinality",
-    "webservices": "https://onfinality.io/en/networks/starknet",
-    "x": "OnFinality",
-    "validatorlogo": "onfinality.png",
-    "rpc": "https://starknet.api.onfinality.io/public"
   },
    {
       "name": "Cumulo",
