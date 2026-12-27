@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Starknet",
+    "webservices": "https://docs.starknet.io",
+    "x": "Starknet",
+    "validatorlogo": "starknet.png",
+    "rpc": "https://sepolia.nodes.starknet.org/rpc/v0_10"
+  },
+  {
+    "name": "Software Mansion (Pathfinder)",
+    "webservices": "https://pathfinder.swmansion.com",
+    "x": "swmansion",
+    "validatorlogo": "swmansion.png",
+    "rpc": "https://rpc.pathfinder.swmansion.com/testnet-sepolia/rpc/v0_10",
+    "websocket": "wss://rpc.pathfinder.swmansion.com/testnet-sepolia/rpc/v0_10"
+  },
+  {
+    "name": "Allnodes (PublicNode)",
+    "webservices": "https://starknet-sepolia-rpc.publicnode.com",
+    "x": "Allnodes",
+    "validatorlogo": "allnodes.jpg",
+    "rpc": "https://starknet-sepolia-rpc.publicnode.com",
+    "websocket": "wss://starknet-sepolia-rpc.publicnode.com"
+  },
+  {
+    "name": "ZAN",
+    "webservices": "https://zan.top",
+    "x": "zan_team",
+    "validatorlogo": "zan.png",
+    "rpc": "https://api.zan.top/public/starknet-sepolia/rpc/v0_10"
+  },
+  {
+    "name": "Starkscan",
+    "webservices": "https://starkscan.co/docs/rpc",
+    "x": "StarkscanCo",
+    "validatorlogo": "starkscan.png",
+    "rpc": "https://sepolia.starkscan.co/rpc/v0_10/SN_SEPOLIA"
+  },
+  {
+    "name": "dRPC",
+    "webservices": "https://drpc.org",
+    "x": "drpcorg",
+    "validatorlogo": "drpc.png",
+    "rpc": "https://starknet-sepolia.drpc.org"
+  },
+  {
+    "name": "Cumulo",
+    "webservices": "https://cumulo.pro/services/starknet_testnet/",
+    "x": "Cumulo_pro",
+    "validatorlogo": "cumulo.jpg",
+    "rpc": "https://rpc.starknet-testnet.cumulo.com.es",
+    "websocket": "wss://ws.starknet-testnet.cumulo.com.es"
+  }
+]
