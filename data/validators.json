@@ -5,27 +5,27 @@
     "x": "hoodrunio",
     "validatorlogo": "hoodrunio.jpg",
     "tools_url": {
-        "Starknet Remote Signer": "https://github.com/hoodrunio/starknet-remote-signer"
-     }
-},
+      "Starknet Remote Signer": "https://github.com/hoodrunio/starknet-remote-signer"
+    }
+  },
   {
     "name": "solostaker",
     "webservices": "",
     "x": "OlDirtyBenjieth",
     "validatorlogo": "solostaker.jpg",
-    "content":{
+    "content": {
       "Starknet Solo Staking Validator Setup": "https://github.com/theSchein/starknet-solostaker"
-     }
-},
+    }
+  },
   {
     "name": "sluh.ai",
     "webservices": "https://sluh.ai",
     "x": "sluh_ai",
     "validatorlogo": "sluh_ai.jpg",
     "tools_url": {
-        "Starknet Validator Attestation Dashboard": "https://github.com/sluhai/starknet-attestation-dashboard"
-     }
-},
+      "Starknet Validator Attestation Dashboard": "https://github.com/sluhai/starknet-attestation-dashboard"
+    }
+  },
   {
     "name": "Nethermind",
     "webservices": "https://www.nethermind.io/juno",
@@ -33,32 +33,32 @@
     "validatorlogo": "nethermind.png",
     "explorer": "https://voyager.online/",
     "tools_url": {
-        "Starknet Juno Node": "https://github.com/NethermindEth/juno"
-     }
-},
-   {
+      "Starknet Juno Node": "https://github.com/NethermindEth/juno"
+    }
+  },
+  {
     "name": "Equilibrium",
     "webservices": "https://eqlabs.github.io/pathfinder/",
     "x": "equilibrium_co",
     "validatorlogo": "equilibrium_co.jpg",
-     "snapshot": "https://eqlabs.github.io/pathfinder/database-snapshots",
+    "snapshot": "https://eqlabs.github.io/pathfinder/database-snapshots",
     "tools_url": {
-        "Starknet Pathfinder Node": "https://github.com/eqlabs/pathfinder"
-     }
-     },
+      "Starknet Pathfinder Node": "https://github.com/eqlabs/pathfinder"
+    }
+  },
   {
-  "name": "Encapsulate (fka KingSuper)",
-  "x": "encapsulate_xyz",
-  "webservices": "",
-  "api": "",
-  "rpc": "",
-  "grpc": "",
-  "bridge_snap": "",
-  "validatorlogo": "encapsulate.jpg",
-  "tools_url": {
-    "Ansible Playbook to deploy Starknet Node and Attestor Node": "https://github.com/encapsulate-xyz/starknet-ansible"
-  }
-},
+    "name": "Encapsulate (fka KingSuper)",
+    "x": "encapsulate_xyz",
+    "webservices": "",
+    "api": "",
+    "rpc": "",
+    "grpc": "",
+    "bridge_snap": "",
+    "validatorlogo": "encapsulate.jpg",
+    "tools_url": {
+      "Ansible Playbook to deploy Starknet Node and Attestor Node": "https://github.com/encapsulate-xyz/starknet-ansible"
+    }
+  },
   {
     "name": "Upstark",
     "webservices": "https://upstark.net",
@@ -134,19 +134,30 @@
     "rpc": "https://starkscan.co/rpc/v0_10/SN_MAIN",
     "explorer": "https://starkscan.co"
   },
-   {
-      "name": "Cumulo",
-      "x": "Cumulo_pro",
-      "webservices": "https://cumulo.pro/services/starknet",
-      "validatorlogo": "cumulo.jpg",
-      "rpc": "https://rpc.starknet.cumulo.com.es",
-      "websocket": "wss://ws.starknet.cumulo.com.es",
-      "tools_url": {
-       "Juno Node Monitoring": "https://github.com/Cumulo-pro/starknet_tools/blob/main/juno/README.md"
-       },
-      "content": {
-        "Guide to Set Up a Starknet Full Node with Juno": "https://cumulo.pro/services/starknet/install",
-        "Guide to Set Up Starknet Validator Attestation ": "https://cumulo.pro/services/starknet/install_attest"
-      }
+  {
+    "name": "Cumulo",
+    "x": "Cumulo_pro",
+    "webservices": "https://cumulo.pro/services/starknet",
+    "validatorlogo": "cumulo.jpg",
+    "rpc": "https://rpc.starknet.cumulo.com.es",
+    "websocket": "wss://ws.starknet.cumulo.com.es",
+    "tools_url": {
+      "Juno Node Monitoring": "https://github.com/Cumulo-pro/starknet_tools/blob/main/juno/README.md"
+    },
+    "content": {
+      "Guide to Set Up a Starknet Full Node with Juno": "https://cumulo.pro/services/starknet/install",
+      "Guide to Set Up Starknet Validator Attestation ": "https://cumulo.pro/services/starknet/install_attest"
     }
+  },
+  {
+    "name": "AdValorem",
+    "webservices": "https://starknet.advalorem.io/ops/",
+    "x": "",
+    "validatorlogo": "advalorem.png",
+    "tools_url": {
+      "AdValorem Starknet Validator & Delegator Analytics": "https://starknet.advalorem.io/ops/#validator",
+      "AdValorem BTCFi Yield Desk": "https://starknet.advalorem.io/btc/",
+      "AdValorem Starknet Portal (GitHub)": "https://github.com/ValoremFoundation/advalorem-starknet-civic"
+    }
+  }
 ]
